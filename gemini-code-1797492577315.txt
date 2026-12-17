@@ -1,0 +1,18 @@
+Buatkan aplikasi web sederhana satu file HTML (CSS murni dan JavaScript murni, tanpa dependensi eksternal agar bisa berjalan offline dan bebas error) untuk usaha timbangan sawit "TIMBANGAN NJ . TBS PRIMA" dengan fitur nota timbangan resmi yang muat pas 1 lembar kertas A4.
+
+Ketentuan data dan perhitungan:
+- Nama Usaha: TIMBANGAN NJ . TBS PRIMA
+- Data muatan awal: 6 baris timbangan dengan total 570 Kg (rincian: 100, 90, 90, 95, 105, 90 Kg), mendukung tambah, ubah, dan hapus baris timbangan serta tombol reset data awal.
+- Kolom transaksi: Nomor Nota (bisa diacak/dibuat otomatis), Tanggal & Waktu, Nama Petani/Pelanggan, dan Plat Kendaraan.
+- Potongan dihitung dalam satuan Kg (bukan nominal Rupiah), default 0 Kg.
+- Rumus otomatis:
+  1. Total Bruto (Kg) = jumlah seluruh baris timbangan
+  2. Berat Bersih / Netto (Kg) = Total Bruto (Kg) - Potongan (Kg)
+  3. Total Bayar (Rp) = Berat Bersih / Netto (Kg) x Harga Sawit per Kg
+- Harga Sawit awal: Rp 2.570 / Kg, sehingga dengan 570 Kg Netto dan potongan 0 Kg menghasilkan Total Bayar Rp 1.464.900.
+
+Ketentuan tampilan dan cetak:
+- Tampilan terbagi menjadi panel input di sisi kiri dan pratinjau nota resmi secara real-time di sisi kanan.
+- Nota resmi menampilkan header usaha, identitas transaksi/kendaraan, tabel rincian timbangan, ringkasan Bruto, Potongan (Kg), Netto (Kg), Harga/Kg, Total Bayar (Rp), serta kolom tanda tangan.
+- Sediakan tombol "Cetak Nota" (memanggil window.print() dengan fallback buka tab baru jika berada di iframe/preview yang memblokir cetak langsung) dan tombol "Unduh Nota (.html)" agar nota mudah dicetak atau disimpan.
+- Gunakan aturan @media print dengan @page { size: A4 portrait; margin: 10mm; } untuk menyembunyikan panel kontrol dan memastikan hasil cetak rapi serta pas 1 lembar.
